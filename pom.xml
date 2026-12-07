@@ -18,6 +18,10 @@
     <name>medbooking</name>
     <description>Plateforme de réservation de rendez-vous médicaux</description>
 
+    <modules>
+        <module>discovery-server</module>
+    </modules>
+
     <properties>
         <java.version>21</java.version>
         <spring-cloud.version>2026.0.0</spring-cloud.version>
