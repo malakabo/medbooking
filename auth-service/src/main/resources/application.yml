@@ -17,6 +17,8 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+  instance:
+    hostname: localhost
 
 jwt:
   secret: ${JWT_SECRET:cle-de-developpement-medbooking-a-changer-en-production}
