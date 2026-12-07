@@ -15,6 +15,7 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public UserResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.email())) {
@@ -28,5 +29,13 @@ public class AuthService {
                 .role(Role.PATIENT) // le client ne choisit jamais son rôle
                 .build());
         return new UserResponse(user.getId(), user.getFullName(), user.getEmail(), user.getRole());
+    }
+    public AuthResponse login(LoginRequest request) {
+        User user = userRepository.findByEmail(request.email())
+                .filter(u -> passwordEncoder.matches(request.password(), u.getPassword()))
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED, "Email ou mot de passe incorrect"));
+
+        return new AuthResponse(jwtService.generateToken(user), user.getFullName(), user.getRole());
     }
 }
