@@ -1,0 +1,50 @@
+:root {
+  --primary: #0e7c86;
+  --primary-dark: #095c64;
+  --text: #14323a;
+  --muted: #6b8188;
+  --border: #d7e3e5;
+  --bg: #f5fafa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: var(--text); background: var(--bg); }
+
+.auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+
+.auth-hero { display: flex; flex-direction: column; justify-content: space-between; padding: 48px;
+  color: white; background: linear-gradient(150deg, #0e7c86, #0a4f6b); }
+.auth-hero h2 { font-size: 2.2rem; line-height: 1.25; max-width: 440px; }
+.auth-hero ul { list-style: none; padding: 0; }
+.auth-hero li { margin: 14px 0; }
+.auth-hero li::before { content: '✓'; margin-right: 12px; color: #8ff0d0; font-weight: bold; }
+
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; }
+.brand-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+  background: white; color: var(--primary); font-size: 1.6rem; }
+
+.auth-main { display: grid; place-items: center; padding: 24px; }
+.auth-card { width: 100%; max-width: 400px; padding: 36px; background: white;
+  border-radius: 18px; box-shadow: 0 12px 40px rgba(14, 80, 90, .10); }
+.auth-card h1 { margin: 0; font-size: 1.7rem; }
+.subtitle { margin: 6px 0 24px; color: var(--muted); }
+
+form { display: flex; flex-direction: column; gap: 16px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 600; }
+input { padding: 12px 14px; font: inherit; border: 1px solid var(--border); border-radius: 10px; }
+input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14, 124, 134, .18); }
+
+button { padding: 13px; font: inherit; font-weight: 600; color: white; background: var(--primary);
+  border: 0; border-radius: 10px; cursor: pointer; transition: background .2s; }
+button:hover { background: var(--primary-dark); }
+
+.alert { margin: 0; padding: 10px 14px; border-radius: 8px; font-size: .9rem; }
+.error { background: #fdecea; color: #b3261e; }
+.success { background: #e3f6ec; color: #17693f; }
+
+.switch { margin: 22px 0 0; text-align: center; font-size: .9rem; color: var(--muted); }
+a { color: var(--primary); font-weight: 600; text-decoration: none; }
+
+@media (max-width: 800px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-hero { display: none; }
+}
