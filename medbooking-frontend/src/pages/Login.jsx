@@ -22,6 +22,10 @@ export default function Login() {
                 navigate('/admin')
                 return
             }
+            if (data.role === 'PATIENT') {
+                navigate('/patient')
+                return
+            }
 
             setSuccess(true)
             setMessage(`Bienvenue ${data.fullName} (${data.role})`)
