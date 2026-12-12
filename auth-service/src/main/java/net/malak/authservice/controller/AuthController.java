@@ -23,4 +23,9 @@ public class AuthController {
     public AuthResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
     }
+    @PostMapping("/register/doctor")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponse registerDoctor(@Valid @RequestBody RegisterRequest request) {
+        return authService.registerDoctor(request);
+    }
 }

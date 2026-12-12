@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import api from '../api'
 import AuthLayout from '../components/AuthLayout'
 
@@ -8,6 +8,7 @@ export default function Login() {
     const [password, setPassword] = useState('')
     const [message, setMessage] = useState('')
     const [success, setSuccess] = useState(false)
+    const navigate = useNavigate()
 
     const submit = async (e) => {
         e.preventDefault()
@@ -16,6 +17,12 @@ export default function Login() {
         try {
             const { data } = await api.post('/auth/login', { email, password })
             localStorage.setItem('token', data.token)
+
+            if (data.role === 'ADMIN') {
+                navigate('/admin')
+                return
+            }
+
             setSuccess(true)
             setMessage(`Bienvenue ${data.fullName} (${data.role})`)
         } catch (err) {
@@ -38,6 +45,7 @@ export default function Login() {
                 <button type="submit">Se connecter</button>
             </form>
             <p className="switch">Pas encore de compte ? <Link to="/register">Créer un compte</Link></p>
+            <p className="switch"><Link to="/register-doctor">Je suis médecin</Link></p>
         </AuthLayout>
     )
 }

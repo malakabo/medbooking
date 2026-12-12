@@ -18,6 +18,14 @@ public class AuthService {
     private final JwtService jwtService;
 
     public UserResponse register(RegisterRequest request) {
+        return createUser(request, Role.PATIENT);
+    }
+
+    public UserResponse registerDoctor(RegisterRequest request) {
+        return createUser(request, Role.MEDECIN);
+    }
+
+    private UserResponse createUser(RegisterRequest request, Role role) {
         if (userRepository.existsByEmail(request.email())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email déjà utilisé");
         }
@@ -26,7 +34,7 @@ public class AuthService {
                 .email(request.email())
                 .password(passwordEncoder.encode(request.password()))
                 .phone(request.phone())
-                .role(Role.PATIENT) // le client ne choisit jamais son rôle
+                .role(role)
                 .build());
         return new UserResponse(user.getId(), user.getFullName(), user.getEmail(), user.getRole());
     }
