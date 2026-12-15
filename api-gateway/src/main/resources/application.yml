@@ -17,6 +17,11 @@ spring:
               uri: lb://doctor-service
               predicates:
                 - Path=/api/doctors/**
+
+            - id: appointment-service
+              uri: lb://appointment-service
+              predicates:
+                - Path=/api/appointments/**
           globalcors:
             cors-configurations:
               '[/**]':

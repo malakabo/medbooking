@@ -23,6 +23,7 @@
         <module>auth-service</module>
         <module>api-gateway</module>
         <module>doctor-service</module>
+        <module>appointment-service</module>
     </modules>
 
     <properties>
