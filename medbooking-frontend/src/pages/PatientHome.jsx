@@ -48,6 +48,7 @@ export default function PatientHome() {
 
     const logout = () => {
         localStorage.removeItem('token')
+        localStorage.removeItem('name')
         navigate('/login')
     }
 
@@ -58,7 +59,10 @@ export default function PatientHome() {
         <div>
             <header className="adm-top">
                 <div className="brand"><span className="brand-icon">+</span> MedBooking</div>
-                <button className="ghost" onClick={logout}>Se déconnecter</button>
+                <div className="top-actions">
+                    <button className="ghost" onClick={() => navigate('/my-appointments')}>Mes rendez-vous</button>
+                    <button className="ghost" onClick={logout}>Se déconnecter</button>
+                </div>
             </header>
 
             <main className="adm-content">

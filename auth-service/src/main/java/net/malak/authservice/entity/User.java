@@ -27,4 +27,7 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
+
+    // Pour une secrétaire : id du compte du médecin qui l'emploie (sinon null)
+    private Long employerId;
 }

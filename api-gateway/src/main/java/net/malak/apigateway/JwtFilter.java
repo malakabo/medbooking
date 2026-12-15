@@ -14,9 +14,13 @@ import reactor.core.publisher.Mono;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.util.Set;
 
 @Component
 public class JwtFilter implements GlobalFilter, Ordered {
+
+    private static final Set<String> PUBLIC_PATHS = Set.of(
+            "/api/auth/login", "/api/auth/register", "/api/auth/register/doctor");
 
     private final SecretKey key;
 
@@ -31,11 +35,12 @@ public class JwtFilter implements GlobalFilter, Ordered {
                 .headers(h -> {
                     h.remove("X-User-Id");
                     h.remove("X-User-Role");
+                    h.remove("X-Employer-Id");
                 })
                 .build();
 
         String path = request.getURI().getPath();
-        if (path.startsWith("/api/auth/") || request.getMethod() == HttpMethod.OPTIONS) {
+        if (PUBLIC_PATHS.contains(path) || request.getMethod() == HttpMethod.OPTIONS) {
             return chain.filter(exchange.mutate().request(request).build());
         }
 
@@ -51,11 +56,16 @@ public class JwtFilter implements GlobalFilter, Ordered {
                     .parseSignedClaims(header.substring(7))
                     .getPayload();
 
-            ServerHttpRequest authenticated = request.mutate()
+            ServerHttpRequest.Builder builder = request.mutate()
                     .header("X-User-Id", String.valueOf(claims.get("userId")))
-                    .header("X-User-Role", claims.get("role", String.class))
-                    .build();
-            return chain.filter(exchange.mutate().request(authenticated).build());
+                    .header("X-User-Role", claims.get("role", String.class));
+
+            Object employerId = claims.get("employerId");
+            if (employerId != null) {
+                builder.header("X-Employer-Id", String.valueOf(employerId));
+            }
+
+            return chain.filter(exchange.mutate().request(builder.build()).build());
         } catch (JwtException | IllegalArgumentException e) {
             return unauthorized(exchange);
         }

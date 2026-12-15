@@ -5,6 +5,7 @@ import RegisterDoctor from './pages/RegisterDoctor'
 import Admin from './pages/Admin'
 import PatientHome from './pages/PatientHome'
 import DoctorPage from './pages/DoctorPage'
+import MyAppointments from './pages/MyAppointments'
 
 export default function App() {
     return (
@@ -17,6 +18,7 @@ export default function App() {
                 <Route path="/patient" element={<PatientHome />} />
                 <Route path="/doctors/:id" element={<DoctorPage />} />
                 <Route path="*" element={<Navigate to="/login" />} />
+                <Route path="/my-appointments" element={<MyAppointments />} />
             </Routes>
         </BrowserRouter>
     )

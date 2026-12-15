@@ -17,6 +17,7 @@ export default function Login() {
         try {
             const { data } = await api.post('/auth/login', { email, password })
             localStorage.setItem('token', data.token)
+            localStorage.setItem('name', data.fullName)
 
             if (data.role === 'ADMIN') {
                 navigate('/admin')

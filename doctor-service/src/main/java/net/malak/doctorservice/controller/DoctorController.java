@@ -70,4 +70,9 @@ public class DoctorController {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
     }
+    @GetMapping("/by-user/{userId}")
+    public Doctor byUser(@PathVariable("userId") Long userId) {
+        return repository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
 }
