@@ -116,6 +116,15 @@ public class AppointmentController {
         return Map.of("status", "reopened");
     }
 
+    @GetMapping("/day-off")
+    public Map<String, Boolean> isDayOff(@RequestParam("date") LocalDate date,
+                                         @RequestHeader("X-User-Id") Long userId,
+                                         @RequestHeader("X-User-Role") String role,
+                                         @RequestHeader(name = "X-Employer-Id", required = false) Long employerId) {
+        Long doctorId = service.resolveDoctorId(role, userId, employerId);
+        return Map.of("blocked", service.isBlocked(doctorId, date));
+    }
+
     private void requirePatient(String role) {
         if (!"PATIENT".equals(role)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);

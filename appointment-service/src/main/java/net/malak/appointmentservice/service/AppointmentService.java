@@ -177,4 +177,8 @@ public class AppointmentService {
     public void reopenDay(Long doctorId, LocalDate date) {
         blockedDays.deleteByDoctorIdAndDate(doctorId, date);
     }
+
+    public boolean isBlocked(Long doctorId, LocalDate date) {
+        return blockedDays.existsByDoctorIdAndDate(doctorId, date);
+    }
 }

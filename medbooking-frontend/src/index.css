@@ -132,3 +132,11 @@ button:disabled { opacity: .6; cursor: wait; }
 .date-box span { font-size: .72rem; }
 
 @media (max-width: 850px) { .booking-grid { grid-template-columns: 1fr; } }
+
+.time-box strong { font-size: 1.1rem; }
+.big-btn { padding: 11px 18px; font-weight: 600; }
+.banner-off { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 16px 20px; margin-bottom: 20px; border-radius: 14px; background: #fff3d6; color: #6b4500;
+  border: 1px solid #f0d58a; }
+.banner-off button { background: #8a5a00; }
+.banner-off button:hover { background: #6b4500; }
