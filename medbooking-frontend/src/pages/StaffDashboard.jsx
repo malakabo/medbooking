@@ -97,7 +97,12 @@ export default function StaffDashboard() {
         <div>
             <header className="adm-top">
                 <div className="brand"><span className="brand-icon">+</span> MedBooking · {title}</div>
-                <button className="ghost" onClick={logout}>Se déconnecter</button>
+                <div className="top-actions">
+                    {role === 'MEDECIN' && (
+                        <button className="ghost" onClick={() => navigate('/doctor/settings')}>Mon cabinet</button>
+                    )}
+                    <button className="ghost" onClick={logout}>Se déconnecter</button>
+                </div>
             </header>
 
             <main className="adm-content">

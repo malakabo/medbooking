@@ -7,6 +7,7 @@ import net.malak.authservice.service.AuthService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -38,5 +39,13 @@ public class AuthController {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
         return authService.registerSecretary(userId, request);
+    }
+    @GetMapping("/secretaries")
+    public List<UserResponse> secretaries(@RequestHeader("X-User-Id") Long userId,
+                                          @RequestHeader("X-User-Role") String role) {
+        if (!"MEDECIN".equals(role)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+        return authService.secretariesOf(userId);
     }
 }

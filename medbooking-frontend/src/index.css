@@ -140,3 +140,12 @@ button:disabled { opacity: .6; cursor: wait; }
   border: 1px solid #f0d58a; }
 .banner-off button { background: #8a5a00; }
 .banner-off button:hover { background: #6b4500; }
+
+.day-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border); }
+.ranges { display: flex; flex-direction: column; gap: 8px; }
+.range { display: flex; align-items: center; gap: 8px; }
+.range input { padding: 8px 10px; }
+.closed { color: var(--muted); font-size: .9rem; }
+button.icon-btn { background: white; color: #b3261e; border: 1px solid #e8b4b0; padding: 6px 10px; }
+button.icon-btn:hover { background: #fdecea; }

@@ -75,4 +75,11 @@ public class DoctorController {
         return repository.findByUserId(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
+    @GetMapping("/me")
+    public Doctor me(@RequestHeader("X-User-Id") Long userId,
+                     @RequestHeader("X-User-Role") String role) {
+        requireRole(role, "MEDECIN");
+        return repository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
 }
